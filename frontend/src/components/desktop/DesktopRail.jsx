@@ -1,4 +1,5 @@
 import AppMark from '../primitives/AppMark'
+import HubLink from '../primitives/HubLink'
 import UnitToggle from '../primitives/UnitToggle'
 import LanguageButton from '../primitives/LanguageButton'
 import CitySearch, { SearchStatus } from '../search/CitySearch'
@@ -45,6 +46,10 @@ export default function DesktopRail({
         overflowY: 'auto', position: 'relative', zIndex: 10,
       }}
     >
+      <div style={{ paddingLeft: 4 }}>
+        <HubLink />
+      </div>
+
       {/* Brand lockup */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, paddingLeft: 4 }}>
         <AppMark size={44} />

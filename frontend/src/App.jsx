@@ -8,6 +8,7 @@ import MobileLayout from './components/layout/MobileLayout'
 import DesktopLayout from './components/layout/DesktopLayout'
 import { DEFAULT_PLACE, hasCoords, localizePlace, placeFromData, placeKey, resolvePlaceName, samePlace } from './utils/place'
 import SavedToast from './components/states/SavedToast'
+import HubLink from './components/primitives/HubLink'
 
 const SPLASH_MIN_MS = 600
 const SPLASH_MAX_MS = 2500
@@ -205,6 +206,8 @@ export default function App() {
         ) : (
           <DesktopLayout {...commonProps} />
         )}
+        {/* Mobile has no sidebar: the link floats in the empty strip above the search, on every view */}
+        {isMobile && <HubLink style={{ position: 'absolute', top: 10, left: 12, zIndex: 30 }} />}
       </div>
 
       <SavedToast tr={tr} language={language} />

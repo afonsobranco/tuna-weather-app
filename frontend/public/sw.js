@@ -1,11 +1,11 @@
 /**
- * Tuna Weather App — Service Worker v2
- * Bumped to v2 to force-evict the old cached JS bundle on all installed PWAs.
+ * Tuna Weather App — Service Worker v3
+ * Bumped to v3 so installed PWAs drop the old shell and pick up the "All tools" hub link.
  */
 
-const CACHE_NAME  = 'tuna-v2'
-const SHELL_CACHE = 'tuna-shell-v2'
-const API_CACHE   = 'tuna-api-v2'
+const CACHE_NAME  = 'tuna-v3'
+const SHELL_CACHE = 'tuna-shell-v3'
+const API_CACHE   = 'tuna-api-v3'
 
 const SHELL_URLS = ['/', '/index.html']
 

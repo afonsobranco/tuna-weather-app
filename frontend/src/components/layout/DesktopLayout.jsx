@@ -4,6 +4,7 @@ import DesktopRail from '../desktop/DesktopRail'
 import DesktopHero from '../desktop/DesktopHero'
 import HourlyStrip from '../desktop/HourlyStrip'
 import DesktopAside from '../desktop/DesktopAside'
+import HubLink from '../primitives/HubLink'
 import SkeletonLoader from '../states/SkeletonLoader'
 import EmptyState from '../states/EmptyStates'
 import Astronomy from '../mobile/Astronomy'
@@ -49,17 +50,19 @@ export default function DesktopLayout({
   const showOffline   = error && !data && !isLoading
   const showSearchEmpty = error?.toLowerCase().includes('not found') && !data
 
+  // These full-screen states have no rail, so the link floats in the corner
+  const floatingHub = <HubLink style={{ position: 'absolute', top: 14, left: 16, zIndex: 30 }} />
   if (showSkeleton) {
-    return <SkeletonLoader weatherState={weatherState} isMobile={false} tr={tr} />
+    return <><SkeletonLoader weatherState={weatherState} isMobile={false} tr={tr} />{floatingHub}</>
   }
   if (showGeoDenied) {
-    return <EmptyState variant="geo-denied" tr={tr} onCta={() => {}} />
+    return <><EmptyState variant="geo-denied" tr={tr} onCta={() => {}} />{floatingHub}</>
   }
   if (showSearchEmpty) {
-    return <EmptyState variant="search-empty" tr={tr} />
+    return <><EmptyState variant="search-empty" tr={tr} />{floatingHub}</>
   }
   if (showOffline) {
-    return <EmptyState variant="offline" tr={tr} onCta={onRefetch} />
+    return <><EmptyState variant="offline" tr={tr} onCta={onRefetch} />{floatingHub}</>
   }
 
   const selectedDay = data?.forecast?.[selectedDayIdx]
